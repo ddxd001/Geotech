@@ -1,0 +1,24 @@
+{
+  "drilling_info": "ZK002 (示例钻孔)",
+  "sampling_info": "地下水位取样 (2.0m)",
+  "parameters": {
+    "water_temperature": 15.0,
+    "transparency": 30.0,
+    "turbidity": 15.0,
+    "ph_value": 7.0,
+    "orp_value": 0.0,
+    "ca_content": 0.0,
+    "mg_content": 0.0,
+    "na_content": 0.0,
+    "k_content": 0.0,
+    "cl_content": 0.0,
+    "so4_content": 0.0,
+    "hco3_content": 0.0,
+    "co3_content": 0.0,
+    "tds": 0.0,
+    "nh4_n": 0.0,
+    "no3_n": 0.0
+  },
+  "analysis_type": "水质简分析",
+  "save_time": "2025-11-19T17:36:06.090831"
+}

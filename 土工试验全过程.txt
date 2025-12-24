@@ -1,0 +1,921 @@
+一、适配现有数据库路径的全流程代码（D:\1\Geotech\data\geot.db）
+以下代码已将数据库路径统一替换为指定路径，并保留所有全指标、计算逻辑、可视化功能，可直接运行。
+1. 数据库初始化（适配指定路径 + 全表结构）
+python
+运行
+from sqlalchemy import create_engine, Column, String, Float, Integer, Date, ForeignKey, Text, JSON
+from sqlalchemy.ext.declarative import declarative_base
+from sqlalchemy.orm import sessionmaker, relationship
+import datetime
+import json
+import os
+
+# 适配现有数据库路径
+DB_PATH = r"D:\1\Geotech\data\geot.db"
+engine = create_engine(f'sqlite:///{DB_PATH}')
+Base = declarative_base()
+Session = sessionmaker(bind=engine)
+session = Session()
+
+# 1. 钻孔/探井基础信息表
+class BoreholeWell(Base):
+    __tablename__ = 'borehole_well'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    code = Column(String(50), unique=True, comment='钻孔/探井编号（H1/TJ2）')
+    type = Column(String(20), comment='类型：钻孔/人工探井')
+    x_coord = Column(Float, comment='横坐标(m)')
+    y_coord = Column(Float, comment='纵坐标(m)')
+    depth = Column(Float, comment='深度(m)')
+    ground_elev = Column(Float, comment='地面标高(m)')
+    create_time = Column(Date, default=datetime.date.today())
+
+# 2. 取样清单表（扩展取样属性）
+class SampleList(Base):
+    __tablename__ = 'sample_list'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    sample_code = Column(String(50), unique=True, comment='样品编号（H1-2.0-黏土）')
+    borehole_well_id = Column(Integer, ForeignKey('borehole_well.id'))
+    sample_depth = Column(Float, comment='取样深度(m)')
+    sample_type = Column(String(20), comment='原状样/扰动样/岩芯样/粗粒土样')
+    lithology = Column(String(50), comment='岩性（黏土/粉砂/砾石/有机质土）')
+    sample_weight = Column(Float, comment='样品重量(kg)')
+    sampler = Column(String(20), comment='取样人')
+    sample_date = Column(Date, comment='取样日期')
+    sample_state = Column(String(20), comment='样品状态：完好/扰动/破损')
+    delivery_orders = relationship('DeliveryOrder', backref='sample')
+
+# 3. 试验项目字典表（标准化所有试验）
+class TestTypeDict(Base):
+    __tablename__ = 'test_type_dict'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    test_category = Column(String(50), comment='试验大类：物理性质/界限含水量/力学性质/易溶盐/颗粒分析')
+    test_name = Column(String(100), comment='试验名称：液限/塑限/直剪试验/易溶盐总量/颗粒分析')
+    test_subtype = Column(String(100), comment='试验子类型：高压固结/快剪/易溶盐离子分析/粗粒土颗粒分析')
+    test_standard = Column(String(100), comment='试验标准（GB/T 50123-2019）')
+    is_calc = Column(Integer, comment='是否为计算指标：1=是，0=否')
+
+# 4. 送样单表
+class DeliveryOrder(Base):
+    __tablename__ = 'delivery_order'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    delivery_code = Column(String(50), unique=True, comment='送样单编号（SY20250501-001）')
+    sample_id = Column(Integer, ForeignKey('sample_list.id'))
+    lab_name = Column(String(100), comment='试验室名称')
+    deliverer = Column(String(20), comment='送样人')
+    delivery_date = Column(Date, comment='送样日期')
+    receive_person = Column(String(20), comment='试验室接收人')
+    receive_date = Column(Date, comment='接收日期')
+    test_assignments = relationship('TestAssignment', backref='delivery_order')
+
+# 5. 试验任务分配表（送样单-试验项目关联）
+class TestAssignment(Base):
+    __tablename__ = 'test_assignment'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    delivery_id = Column(Integer, ForeignKey('delivery_order.id'))
+    test_type_id = Column(Integer, ForeignKey('test_type_dict.id'))
+    test_params = Column(JSON, comment='试验参数：固结压力/剪切速率等')
+    is_required = Column(Integer, default=1, comment='1=必做，0=选做')
+
+# 6. 试验原始数据表（存储所有原始指标）
+class TestRawData(Base):
+    __tablename__ = 'test_raw_data'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    test_assignment_id = Column(Integer, ForeignKey('test_assignment.id'))
+    raw_data = Column(JSON, comment='原始数据JSON：如颗粒分析的粒径-通过率，固结试验的时间-变形')
+    test_date = Column(Date, comment='试验日期')
+    lab_technician = Column(String(20), comment='试验员')
+    report_code = Column(String(50), comment='报告编号')
+
+# 7. 试验计算指标表（存储派生/计算指标）
+class TestCalcData(Base):
+    __tablename__ = 'test_calc_data'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    test_raw_id = Column(Integer, ForeignKey('test_raw_data.id'))
+    calc_indexes = Column(JSON, comment='计算指标JSON：塑性指数/压缩系数/黏聚力/内摩擦角等')
+    calc_time = Column(Date, default=datetime.date.today())
+
+# 8. 可视化结果存储表（图表路径/配置）
+class TestVisualization(Base):
+    __tablename__ = 'test_visualization'
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    test_raw_id = Column(Integer, ForeignKey('test_raw_data.id'))
+    chart_type = Column(String(50), comment='图表类型：级配曲线/固结曲线/剪切曲线/易溶盐离子分布图')
+    chart_path = Column(String(200), comment='图表保存路径')
+    chart_config = Column(JSON, comment='图表配置：坐标轴/样式等')
+
+# 创建所有表（若不存在则创建）
+Base.metadata.create_all(engine)
+
+# 初始化试验项目字典（一次性导入）
+def init_test_type_dict():
+    test_types = [
+        # 物理性质试验
+        {'test_category': '物理性质', 'test_name': '天然含水率', 'test_subtype': '常规', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '物理性质', 'test_name': '天然密度', 'test_subtype': '常规', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '物理性质', 'test_name': '干密度', 'test_subtype': '常规', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '物理性质', 'test_name': '孔隙比', 'test_subtype': '常规', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        # 界限含水量试验
+        {'test_category': '界限含水量', 'test_name': '液限', 'test_subtype': '碟式仪法', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '界限含水量', 'test_name': '塑限', 'test_subtype': '搓条法', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '界限含水量', 'test_name': '塑性指数', 'test_subtype': '计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '界限含水量', 'test_name': '液性指数', 'test_subtype': '计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        # 力学性质试验
+        {'test_category': '力学性质', 'test_name': '固结试验', 'test_subtype': '高压固结(800kPa)', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '力学性质', 'test_name': '固结试验', 'test_subtype': '中压固结(400kPa)', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '力学性质', 'test_name': '固结试验', 'test_subtype': '低压固结(200kPa)', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '力学性质', 'test_name': '压缩系数', 'test_subtype': 'a1-2(100-200kPa)', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '力学性质', 'test_name': '压缩模量', 'test_subtype': 'Es1-2(100-200kPa)', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '力学性质', 'test_name': '剪切试验', 'test_subtype': '直剪快剪', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '力学性质', 'test_name': '剪切试验', 'test_subtype': '直剪固结快剪', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '力学性质', 'test_name': '黏聚力', 'test_subtype': '直剪试验计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '力学性质', 'test_name': '内摩擦角', 'test_subtype': '直剪试验计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '力学性质', 'test_name': '无侧限抗压强度', 'test_subtype': '常规', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        # 易溶盐分析试验
+        {'test_category': '易溶盐分析', 'test_name': '易溶盐总量', 'test_subtype': '重量法', 'test_standard': 'SL 377-2007', 'is_calc': 0},
+        {'test_category': '易溶盐分析', 'test_name': '阳离子分析', 'test_subtype': 'Na+/K+/Ca2+/Mg2+', 'test_standard': 'SL 377-2007', 'is_calc': 0},
+        {'test_category': '易溶盐分析', 'test_name': '阴离子分析', 'test_subtype': 'Cl-/SO42-/HCO3-/CO32-', 'test_standard': 'SL 377-2007', 'is_calc': 0},
+        {'test_category': '易溶盐分析', 'test_name': '盐化程度', 'test_subtype': '计算', 'test_standard': 'SL 377-2007', 'is_calc': 1},
+        # 粗粒土颗粒分析试验
+        {'test_category': '颗粒分析', 'test_name': '粗粒土颗粒分析', 'test_subtype': '筛分法', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0},
+        {'test_category': '颗粒分析', 'test_name': '不均匀系数', 'test_subtype': '计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '颗粒分析', 'test_name': '曲率系数', 'test_subtype': '计算', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        # 湿陷性/有机质试验
+        {'test_category': '特殊试验', 'test_name': '湿陷系数', 'test_subtype': '单线法', 'test_standard': 'GB/T 50123-2019', 'is_calc': 1},
+        {'test_category': '特殊试验', 'test_name': '有机质含量', 'test_subtype': '重铬酸钾容量法', 'test_standard': 'GB/T 50123-2019', 'is_calc': 0}
+    ]
+    for item in test_types:
+        if not session.query(TestTypeDict).filter(TestTypeDict.test_name == item['test_name'], 
+                                                TestTypeDict.test_subtype == item['test_subtype']).first():
+            test_type = TestTypeDict(**item)
+            session.add(test_type)
+    session.commit()
+
+# 初始化试验项目字典（首次运行执行）
+init_test_type_dict()
+2. 核心功能模块（全指标 + 可视化 + 指定数据库）
+模块 1：取样清单生成
+python
+运行
+import pandas as pd
+from datetime import date
+
+class SampleListGenerator:
+    def __init__(self, session):
+        self.session = session
+        self.save_dir = r"D:/1/Geotech/sample_list"
+        os.makedirs(self.save_dir, exist_ok=True)
+    
+    def generate_sample_list(self, borehole_code, sample_info_list, save_excel=True):
+        """生成取样清单（支持粗粒土/特殊土）"""
+        # 校验钻孔存在性
+        borehole = self.session.query(BoreholeWell).filter(BoreholeWell.code == borehole_code).first()
+        if not borehole:
+            raise ValueError(f"钻孔/探井{borehole_code}不存在，请先录入基础信息")
+        
+        # 生成取样数据
+        sample_data = []
+        for idx, info in enumerate(sample_info_list):
+            # 生成样品编号
+            sample_code = f"{borehole_code}-{info['depth']}-{info['lithology']}-{idx+1}"
+            # 数据库入库（指定geot.db）
+            sample = SampleList(
+                sample_code=sample_code,
+                borehole_well_id=borehole.id,
+                sample_depth=info['depth'],
+                sample_type=info['sample_type'],
+                lithology=info['lithology'],
+                sample_weight=info['weight'],
+                sampler=info['sampler'],
+                sample_date=info['date'],
+                sample_state=info.get('state', '完好')
+            )
+            self.session.add(sample)
+            self.session.commit()
+            
+            # 收集Excel数据
+            sample_data.append({
+                '样品编号': sample_code,
+                '所属钻孔/探井': borehole_code,
+                '取样深度(m)': info['depth'],
+                '样品类型': info['sample_type'],
+                '岩性': info['lithology'],
+                '样品重量(kg)': info['weight'],
+                '取样人': info['sampler'],
+                '取样日期': info['date'],
+                '样品状态': info.get('state', '完好'),
+                '备注': info.get('remark', '')
+            })
+        
+        # 生成DataFrame
+        df_sample = pd.DataFrame(sample_data)
+        
+        # 保存Excel
+        if save_excel:
+            excel_path = os.path.join(self.save_dir, f"取样清单_{borehole_code}_{date.today()}.xlsx")
+            df_sample.to_excel(excel_path, index=False, engine='openpyxl')
+            print(f"取样清单已保存：{excel_path}")
+        
+        return df_sample
+
+# 调用示例：新增钻孔+生成取样清单
+if __name__ == "__main__":
+    # 新增钻孔（写入geot.db）
+    borehole = BoreholeWell(
+        code='H2',
+        type='钻孔',
+        x_coord=1005.0,
+        y_coord=2010.0,
+        depth=15.0,
+        ground_elev=50.0
+    )
+    session.add(borehole)
+    session.commit()
+    
+    # 生成取样清单
+    generator = SampleListGenerator(session)
+    sample_info = [
+        {
+            'depth': 2.0, 'sample_type': '原状样', 'lithology': '黏土', 
+            'weight': 5.0, 'sampler': '张三', 'date': date(2025,5,10), 
+            'state': '完好', 'remark': '用于界限含水量/固结/剪切试验'
+        },
+        {
+            'depth': 5.0, 'sample_type': '扰动样', 'lithology': '粉砂', 
+            'weight': 3.0, 'sampler': '张三', 'date': date(2025,5,10), 
+            'state': '完好', 'remark': '用于易溶盐分析'
+        },
+        {
+            'depth': 8.0, 'sample_type': '粗粒土样', 'lithology': '砾砂', 
+            'weight': 10.0, 'sampler': '张三', 'date': date(2025,5,10), 
+            'state': '完好', 'remark': '用于颗粒分析/级配曲线'
+        },
+        {
+            'depth': 12.0, 'sample_type': '原状样', 'lithology': '粉质黏土', 
+            'weight': 4.0, 'sampler': '张三', 'date': date(2025,5,10), 
+            'state': '轻微扰动', 'remark': '用于湿陷性试验'
+        }
+    ]
+    generator.generate_sample_list('H2', sample_info)
+模块 2：送样单编制（全试验项目）
+python
+运行
+class DeliveryOrderGenerator:
+    def __init__(self, session):
+        self.session = session
+        self.save_dir = r"D:/1/Geotech/delivery_order"
+        os.makedirs(self.save_dir, exist_ok=True)
+        # 岩性-试验项目匹配规则（全指标）
+        self.lithology_test_mapping = {
+            '黏土': [
+                ('物理性质', '天然含水率', '常规'),
+                ('物理性质', '天然密度', '常规'),
+                ('界限含水量', '液限', '碟式仪法'),
+                ('界限含水量', '塑限', '搓条法'),
+                ('力学性质', '固结试验', '高压固结(800kPa)'),
+                ('力学性质', '剪切试验', '直剪固结快剪'),
+                ('力学性质', '无侧限抗压强度', '常规')
+            ],
+            '粉砂': [
+                ('物理性质', '天然含水率', '常规'),
+                ('物理性质', '天然密度', '常规'),
+                ('易溶盐分析', '易溶盐总量', '重量法'),
+                ('易溶盐分析', '阳离子分析', 'Na+/K+/Ca2+/Mg2+'),
+                ('易溶盐分析', '阴离子分析', 'Cl-/SO42-/HCO3-/CO32-')
+            ],
+            '砾砂': [
+                ('颗粒分析', '粗粒土颗粒分析', '筛分法'),
+                ('物理性质', '天然密度', '常规')
+            ],
+            '粉质黏土': [
+                ('物理性质', '天然含水率', '常规'),
+                ('界限含水量', '液限', '碟式仪法'),
+                ('界限含水量', '塑限', '搓条法'),
+                ('特殊试验', '湿陷系数', '单线法'),
+                ('特殊试验', '有机质含量', '重铬酸钾容量法')
+            ]
+        }
+    
+    def get_test_type_id(self, test_category, test_name, test_subtype):
+        """获取试验项目ID（从geot.db读取）"""
+        test_type = self.session.query(TestTypeDict).filter(
+            TestTypeDict.test_category == test_category,
+            TestTypeDict.test_name == test_name,
+            TestTypeDict.test_subtype == test_subtype
+        ).first()
+        if not test_type:
+            raise ValueError(f"试验项目{test_category}-{test_name}-{test_subtype}未配置")
+        return test_type.id
+    
+    def generate_delivery_order(self, sample_codes, lab_name, deliverer, delivery_date, receive_person='', save_excel=True):
+        """生成送样单+试验任务分配（写入geot.db）"""
+        # 生成送样单编号
+        delivery_code = f"SY{date.today().strftime('%Y%m%d')}-{len(self.session.query(DeliveryOrder).all()) + 1}"
+        
+        # 送样单数据+试验任务数据
+        delivery_data = []
+        test_task_data = []
+        
+        for sample_code in sample_codes:
+            # 获取样品信息（从geot.db读取）
+            sample = self.session.query(SampleList).filter(SampleList.sample_code == sample_code).first()
+            if not sample:
+                raise ValueError(f"样品{sample_code}不存在")
+            
+            # 写入送样单（geot.db）
+            delivery_order = DeliveryOrder(
+                delivery_code=delivery_code,
+                sample_id=sample.id,
+                lab_name=lab_name,
+                deliverer=deliverer,
+                delivery_date=delivery_date,
+                receive_person=receive_person
+            )
+            self.session.add(delivery_order)
+            self.session.commit()
+            
+            # 匹配试验项目
+            lithology = sample.lithology
+            test_items = self.lithology_test_mapping.get(lithology, [])
+            for test_cat, test_name, test_subtype in test_items:
+                test_type_id = self.get_test_type_id(test_cat, test_name, test_subtype)
+                
+                # 试验参数
+                test_params = {}
+                if test_name == '固结试验':
+                    test_params = {'压力等级(kPa)': [50, 100, 200, 400, 800], '稳定标准': '24h'}
+                elif test_name == '剪切试验':
+                    test_params = {'法向压力(kPa)': [50, 100, 200, 300], '剪切速率(mm/min)': 0.8}
+                elif test_name == '粗粒土颗粒分析':
+                    test_params = {'筛孔尺寸(mm)': [60, 40, 20, 10, 5, 2, 1, 0.5, 0.25, 0.075]}
+                
+                # 写入试验任务（geot.db）
+                test_assignment = TestAssignment(
+                    delivery_id=delivery_order.id,
+                    test_type_id=test_type_id,
+                    test_params=test_params,
+                    is_required=1
+                )
+                self.session.add(test_assignment)
+                self.session.commit()
+                
+                # 收集试验任务数据
+                test_task_data.append({
+                    '送样单编号': delivery_code,
+                    '样品编号': sample_code,
+                    '试验大类': test_cat,
+                    '试验名称': test_name,
+                    '试验子类型': test_subtype,
+                    '试验参数': json.dumps(test_params, ensure_ascii=False),
+                    '是否必做': '是',
+                    '试验标准': self.session.query(TestTypeDict).filter(TestTypeDict.id == test_type_id).first().test_standard
+                })
+            
+            # 收集送样单数据
+            borehole = self.session.query(BoreholeWell).filter(BoreholeWell.id == sample.borehole_well_id).first()
+            delivery_data.append({
+                '送样单编号': delivery_code,
+                '样品编号': sample_code,
+                '所属钻孔/探井': borehole.code,
+                '取样深度(m)': sample.sample_depth,
+                '岩性': sample.lithology,
+                '样品类型': sample.sample_type,
+                '送样试验室': lab_name,
+                '送样人': deliverer,
+                '送样日期': delivery_date,
+                '接收人': receive_person,
+                '备注': sample.sample_state
+            })
+        
+        # 生成Excel
+        df_delivery = pd.DataFrame(delivery_data)
+        df_test_task = pd.DataFrame(test_task_data)
+        
+        if save_excel:
+            excel_path = os.path.join(self.save_dir, f"送样单_{delivery_code}.xlsx")
+            with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
+                df_delivery.to_excel(writer, sheet_name='送样单', index=False)
+                df_test_task.to_excel(writer, sheet_name='试验任务', index=False)
+            print(f"送样单已保存：{excel_path}")
+        
+        return df_delivery, df_test_task
+
+# 调用示例
+delivery_generator = DeliveryOrderGenerator(session)
+delivery_generator.generate_delivery_order(
+    sample_codes=['H2-2.0-黏土-1', 'H2-5.0-粉砂-2', 'H2-8.0-砾砂-3', 'H2-12.0-粉质黏土-4'],
+    lab_name='XX省岩土工程质量检测中心',
+    deliverer='李四',
+    delivery_date=date(2025,5,12),
+    receive_person='赵六'
+)
+模块 3：试验室报告导入 + 计算指标
+python
+运行
+import numpy as np
+from scipy import stats
+
+class TestReportImporter:
+    def __init__(self, session):
+        self.session = session
+        self.save_dir = r"D:/1/Geotech/test_report"
+        os.makedirs(self.save_dir, exist_ok=True)
+    
+    def import_raw_data(self, excel_path, delivery_code):
+        """导入试验室原始数据至geot.db"""
+        # 读取Excel（试验室标准模板）
+        df_raw = pd.read_excel(excel_path, engine='openpyxl', sheet_name='原始数据')
+        imported_count = 0
+        
+        for _, row in df_raw.iterrows():
+            sample_code = row['样品编号']
+            test_name = row['试验名称']
+            test_subtype = row['试验子类型']
+            raw_data_str = row['原始数据']
+            test_date = row['试验日期']
+            lab_technician = row['试验员']
+            report_code = row['报告编号']
+            
+            # 解析原始数据
+            try:
+                raw_data = json.loads(raw_data_str)
+            except:
+                print(f"样品{sample_code}的{test_name}原始数据格式错误，跳过")
+                continue
+            
+            # 从geot.db获取关联数据
+            delivery = self.session.query(DeliveryOrder).filter(DeliveryOrder.delivery_code == delivery_code).first()
+            if not delivery:
+                raise ValueError(f"送样单{delivery_code}不存在")
+            
+            sample = self.session.query(SampleList).filter(SampleList.sample_code == sample_code).first()
+            if not sample:
+                print(f"样品{sample_code}不存在，跳过")
+                continue
+            
+            test_type = self.session.query(TestTypeDict).filter(
+                TestTypeDict.test_name == test_name,
+                TestTypeDict.test_subtype == test_subtype
+            ).first()
+            if not test_type:
+                print(f"试验项目{test_name}-{test_subtype}未配置，跳过")
+                continue
+            
+            test_assignment = self.session.query(TestAssignment).filter(
+                TestAssignment.delivery_id == delivery.id,
+                TestAssignment.test_type_id == test_type.id
+            ).first()
+            if not test_assignment:
+                print(f"样品{sample_code}未分配{test_name}试验任务，跳过")
+                continue
+            
+            # 写入原始数据表（geot.db）
+            test_raw = TestRawData(
+                test_assignment_id=test_assignment.id,
+                raw_data=raw_data,
+                test_date=test_date,
+                lab_technician=lab_technician,
+                report_code=report_code
+            )
+            self.session.add(test_raw)
+            self.session.commit()
+            
+            # 计算派生指标
+            self.calc_derived_indexes(test_raw.id, test_type.test_category, test_type.test_name, raw_data)
+            
+            imported_count += 1
+        
+        print(f"成功导入{imported_count}条原始数据至{DB_PATH}，已自动计算派生指标")
+        return imported_count
+    
+    def calc_derived_indexes(self, test_raw_id, test_category, test_name, raw_data):
+        """计算派生指标并写入geot.db"""
+        calc_indexes = {}
+        
+        # 1. 物理性质计算指标
+        if test_category == '物理性质':
+            w = raw_data.get('天然含水率(%)')
+            rho = raw_data.get('天然密度(g/cm³)')
+            if w and rho:
+                rho_d = rho / (1 + w/100)  # 干密度
+                Gs = raw_data.get('土粒比重', 2.7)
+                e = Gs * 1 / rho_d - 1  # 孔隙比
+                calc_indexes['干密度(g/cm³)'] = round(rho_d, 3)
+                calc_indexes['孔隙比'] = round(e, 3)
+        
+        # 2. 界限含水量计算指标
+        elif test_category == '界限含水量':
+            wl = raw_data.get('液限(%)')
+            wp = raw_data.get('塑限(%)')
+            w = raw_data.get('天然含水率(%)')
+            if wl and wp:
+                Ip = wl - wp  # 塑性指数
+                calc_indexes['塑性指数'] = round(Ip, 1)
+                if w:
+                    Il = (w - wp) / (wl - wp) if (wl - wp) != 0 else 0  # 液性指数
+                    calc_indexes['液性指数'] = round(Il, 3)
+        
+        # 3. 固结试验计算指标
+        elif test_name == '固结试验':
+            p_list = raw_data.get('压力(kPa)', [])
+            e_list = raw_data.get('孔隙比', [])
+            if len(p_list) >= 2 and len(e_list) >= 2:
+                p1, p2 = 100, 200
+                if p1 in p_list and p2 in p_list:
+                    idx1 = p_list.index(p1)
+                    idx2 = p_list.index(p2)
+                    e1, e2 = e_list[idx1], e_list[idx2]
+                    a1_2 = (e1 - e2) / (p2 - p1) * 1000  # 压缩系数(MPa^-1)
+                    Es1_2 = (1 + e1) / a1_2  # 压缩模量(MPa)
+                    calc_indexes['压缩系数a1-2(MPa^-1)'] = round(a1_2, 4)
+                    calc_indexes['压缩模量Es1-2(MPa)'] = round(Es1_2, 2)
+                # 先期固结压力
+                calc_indexes['先期固结压力(kPa)'] = self.calc_preconsolidation_pressure(p_list, e_list)
+        
+        # 4. 剪切试验计算指标
+        elif test_name == '剪切试验':
+            sigma_list = raw_data.get('法向压力(kPa)', [])
+            tau_list = raw_data.get('剪切强度(kPa)', [])
+            if len(sigma_list) >= 3 and len(tau_list) >= 3:
+                slope, intercept, r_value, _, _ = stats.linregress(sigma_list, tau_list)
+                c = intercept  # 黏聚力(kPa)
+                phi = np.degrees(np.arctan(slope))  # 内摩擦角(°)
+                calc_indexes['黏聚力c(kPa)'] = round(c, 1)
+                calc_indexes['内摩擦角φ(°)'] = round(phi, 1)
+                calc_indexes['拟合R²'] = round(r_value**2, 3)
+        
+        # 5. 易溶盐分析计算指标
+        elif test_category == '易溶盐分析':
+            total_salt = raw_data.get('易溶盐总量(%)')
+            if total_salt:
+                if total_salt < 0.1:
+                    salt_level = '非盐渍土'
+                elif total_salt < 0.2:
+                    salt_level = '弱盐渍土'
+                elif total_salt < 0.5:
+                    salt_level = '中盐渍土'
+                else:
+                    salt_level = '强盐渍土'
+                calc_indexes['盐化程度'] = salt_level
+        
+        # 6. 颗粒分析计算指标
+        elif test_name == '粗粒土颗粒分析':
+            d_list = raw_data.get('粒径(mm)', [])
+            p_list = raw_data.get('通过率(%)', [])
+            if len(d_list) >= 3 and len(p_list) >= 3:
+                d10 = self.get_d_by_p(p_list, d_list, 10)
+                d30 = self.get_d_by_p(p_list, d_list, 30)
+                d60 = self.get_d_by_p(p_list, d_list, 60)
+                if d10 and d30 and d60 and d10 != 0:
+                    Cu = d60 / d10
+                    Cc = (d30**2) / (d10 * d60)
+                    calc_indexes['d10(mm)'] = round(d10, 3)
+                    calc_indexes['d30(mm)'] = round(d30, 3)
+                    calc_indexes['d60(mm)'] = round(d60, 3)
+                    calc_indexes['不均匀系数Cu'] = round(Cu, 1)
+                    calc_indexes['曲率系数Cc'] = round(Cc, 1)
+                    if Cu >= 5 and 1 <= Cc <= 3:
+                        gradation = '良好级配'
+                    else:
+                        gradation = '不良级配'
+                    calc_indexes['级配判定'] = gradation
+        
+        # 7. 湿陷性试验计算指标
+        elif test_name == '湿陷系数':
+            h0 = raw_data.get('天然状态下高度(mm)')
+            hp = raw_data.get('加压后高度(mm)')
+            hs = raw_data.get('浸水后高度(mm)')
+            if h0 and hp and hs:
+                delta_s = (hp - hs) / h0
+                calc_indexes['湿陷系数δs'] = round(delta_s, 4)
+                calc_indexes['湿陷性判定'] = '湿陷性' if delta_s >= 0.015 else '非湿陷性'
+        
+        # 写入计算指标表（geot.db）
+        if calc_indexes:
+            calc_data = TestCalcData(
+                test_raw_id=test_raw_id,
+                calc_indexes=calc_indexes
+            )
+            self.session.add(calc_data)
+            self.session.commit()
+            print(f"计算指标写入{DB_PATH}完成：{calc_indexes}")
+    
+    def get_d_by_p(self, p_list, d_list, target_p):
+        """根据通过率获取对应粒径"""
+        sorted_pairs = sorted(zip(p_list, d_list), key=lambda x: x[0])
+        p_sorted = [x[0] for x in sorted_pairs]
+        d_sorted = [x[1] for x in sorted_pairs]
+        if target_p <= min(p_sorted):
+            return d_sorted[0]
+        elif target_p >= max(p_sorted):
+            return d_sorted[-1]
+        else:
+            return np.interp(target_p, p_sorted, d_sorted)
+    
+    def calc_preconsolidation_pressure(self, p_list, e_list):
+        """简化计算先期固结压力"""
+        try:
+            log_p = np.log10(p_list)
+            second_deriv = np.gradient(np.gradient(e_list, log_p), log_p)
+            inflection_idx = np.argmax(np.abs(second_deriv))
+            pc = p_list[inflection_idx]
+            return round(pc, 0)
+        except:
+            return 0
+
+# 调用示例（需准备试验室Excel报告）
+importer = TestReportImporter(session)
+importer.import_raw_data(
+    excel_path=r"D:/1/Geotech/test_report_H2.xlsx",
+    delivery_code="SY20250512-1"
+)
+模块 4：可视化分析（级配 / 固结 / 剪切曲线）
+python
+运行
+import matplotlib.pyplot as plt
+plt.rcParams['font.sans-serif'] = ['SimHei']  # 中文显示
+plt.rcParams['axes.unicode_minus'] = False
+
+class TestVisualizer:
+    def __init__(self, session):
+        self.session = session
+        self.save_dir = r"D:/1/Geotech/visualization"
+        os.makedirs(self.save_dir, exist_ok=True)
+    
+    def generate_chart(self, test_raw_id, chart_type):
+        """生成图表并记录路径至geot.db"""
+        # 从geot.db读取数据
+        test_raw = self.session.query(TestRawData).filter(TestRawData.id == test_raw_id).first()
+        if not test_raw:
+            raise ValueError(f"原始数据ID{test_raw_id}不存在于{DB_PATH}")
+        raw_data = test_raw.raw_data
+        test_assignment = self.session.query(TestAssignment).filter(TestAssignment.id == test_raw.test_assignment_id).first()
+        test_type = self.session.query(TestTypeDict).filter(TestTypeDict.id == test_assignment.test_type_id).first()
+        sample_code = self.session.query(SampleList).join(DeliveryOrder).join(TestAssignment).filter(
+            TestAssignment.id == test_assignment.id
+        ).first().sample_code
+        
+        # 1. 级配曲线
+        if chart_type == '级配曲线':
+            d_list = raw_data.get('粒径(mm)', [])
+            p_list = raw_data.get('通过率(%)', [])
+            if not d_list or not p_list:
+                raise ValueError("颗粒分析原始数据缺失")
+            
+            fig, ax = plt.subplots(figsize=(10, 6))
+            ax.semilogx(d_list, p_list, 'b-', linewidth=2, marker='o', markersize=6, label='级配曲线')
+            
+            # 标注特征粒径（从geot.db读取计算指标）
+            calc_data = self.session.query(TestCalcData).filter(TestCalcData.test_raw_id == test_raw_id).first()
+            if calc_data:
+                d10 = calc_data.calc_indexes.get('d10(mm)')
+                d30 = calc_data.calc_indexes.get('d30(mm)')
+                d60 = calc_data.calc_indexes.get('d60(mm)')
+                if d10:
+                    ax.axvline(x=d10, color='r', linestyle='--', label=f'd10={d10:.3f}mm')
+                if d30:
+                    ax.axvline(x=d30, color='g', linestyle='--', label=f'd30={d30:.3f}mm')
+                if d60:
+                    ax.axvline(x=d60, color='orange', linestyle='--', label=f'd60={d60:.3f}mm')
+            
+            ax.set_xlabel('粒径(mm)（对数坐标）', fontsize=12)
+            ax.set_ylabel('通过率(%)', fontsize=12)
+            ax.set_title(f'{sample_code} 粗粒土级配曲线', fontsize=14, fontweight='bold')
+            ax.grid(True, which="both", ls="-", alpha=0.3)
+            ax.legend(loc='best')
+            
+            chart_path = os.path.join(self.save_dir, f"{sample_code}_级配曲线.png")
+            plt.savefig(chart_path, dpi=300, bbox_inches='tight')
+            plt.close()
+        
+        # 2. 固结曲线
+        elif chart_type == '固结曲线':
+            p_list = raw_data.get('压力(kPa)', [])
+            e_list = raw_data.get('孔隙比', [])
+            if not p_list or not e_list:
+                raise ValueError("固结试验原始数据缺失")
+            
+            fig, ax = plt.subplots(figsize=(10, 6))
+            log_p = np.log10(p_list)
+            ax.plot(log_p, e_list, 'b-', linewidth=2, marker='s', markersize=6, label='e-logp曲线')
+            
+            # 标注计算指标
+            calc_data = self.session.query(TestCalcData).filter(TestCalcData.test_raw_id == test_raw_id).first()
+            if calc_data:
+                a1_2 = calc_data.calc_indexes.get('压缩系数a1-2(MPa^-1)')
+                Es1_2 = calc_data.calc_indexes.get('压缩模量Es1-2(MPa)')
+                pc = calc_data.calc_indexes.get('先期固结压力(kPa)')
+                if a1_2 and Es1_2:
+                    ax.text(0.05, 0.95, f'a1-2={a1_2}MPa^-1\nEs1-2={Es1_2}MPa', 
+                            transform=ax.transAxes, fontsize=10, verticalalignment='top',
+                            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+                if pc:
+                    ax.axvline(x=np.log10(pc), color='r', linestyle='--', label=f'先期固结压力={pc}kPa')
+            
+            ax.set_xlabel('压力log10(p/kPa)', fontsize=12)
+            ax.set_ylabel('孔隙比e', fontsize=12)
+            ax.set_title(f'{sample_code} 固结试验e-logp曲线', fontsize=14, fontweight='bold')
+            ax.grid(True, alpha=0.3)
+            ax.legend(loc='best')
+            
+            chart_path = os.path.join(self.save_dir, f"{sample_code}_固结曲线.png")
+            plt.savefig(chart_path, dpi=300, bbox_inches='tight')
+            plt.close()
+        
+        # 3. 剪切曲线
+        elif chart_type == '剪切曲线':
+            sigma_list = raw_data.get('法向压力(kPa)', [])
+            tau_list = raw_data.get('剪切强度(kPa)', [])
+            if not sigma_list or not tau_list:
+                raise ValueError("剪切试验原始数据缺失")
+            
+            fig, ax = plt.subplots(figsize=(10, 6))
+            ax.scatter(sigma_list, tau_list, color='red', s=50, label='试验数据')
+            slope, intercept, r_value, _, _ = stats.linregress(sigma_list, tau_list)
+            sigma_fit = np.linspace(0, max(sigma_list)*1.1, 100)
+            tau_fit = intercept + slope * sigma_fit
+            ax.plot(sigma_fit, tau_fit, 'b-', linewidth=2, label='拟合直线')
+            
+            # 标注计算指标
+            calc_data = self.session.query(TestCalcData).filter(TestCalcData.test_raw_id == test_raw_id).first()
+            if calc_data:
+                c = calc_data.calc_indexes.get('黏聚力c(kPa)')
+                phi = calc_data.calc_indexes.get('内摩擦角φ(°)')
+                if c and phi:
+                    ax.text(0.05, 0.95, f'黏聚力c={c}kPa\n内摩擦角φ={phi}°', 
+                            transform=ax.transAxes, fontsize=10, verticalalignment='top',
+                            bbox=dict(boxstyle='round', facecolor='wheat', alpha=0.5))
+            
+            ax.set_xlabel('法向压力σ(kPa)', fontsize=12)
+            ax.set_ylabel('剪切强度τ(kPa)', fontsize=12)
+            ax.set_title(f'{sample_code} 剪切试验τ-σ曲线', fontsize=14, fontweight='bold')
+            ax.grid(True, alpha=0.3)
+            ax.legend(loc='best')
+            
+            chart_path = os.path.join(self.save_dir, f"{sample_code}_剪切曲线.png")
+            plt.savefig(chart_path, dpi=300, bbox_inches='tight')
+            plt.close()
+        
+        # 记录可视化路径至geot.db
+        visualization = TestVisualization(
+            test_raw_id=test_raw_id,
+            chart_type=chart_type,
+            chart_path=chart_path,
+            chart_config={'figsize': (10,6), 'dpi': 300}
+        )
+        self.session.add(visualization)
+        self.session.commit()
+        print(f"{chart_type}生成完成：{chart_path}，路径已写入{DB_PATH}")
+        return chart_path
+
+# 调用示例
+visualizer = TestVisualizer(session)
+visualizer.generate_chart(test_raw_id=1, chart_type='级配曲线')
+visualizer.generate_chart(test_raw_id=2, chart_type='固结曲线')
+visualizer.generate_chart(test_raw_id=3, chart_type='剪切曲线')
+模块 5：全指标统计分析
+python
+运行
+class TestDataAnalyzer:
+    def __init__(self, session):
+        self.session = session
+        self.save_dir = r"D:/1/Geotech/analysis_report"
+        os.makedirs(self.save_dir, exist_ok=True)
+    
+    def analyze_by_lithology(self, lithology, save_report=True):
+        """按岩性统计指标（从geot.db读取数据）"""
+        # 从geot.db查询数据
+        samples = self.session.query(SampleList).filter(SampleList.lithology == lithology).all()
+        if not samples:
+            raise ValueError(f"{DB_PATH}中未找到岩性为{lithology}的样品")
+        
+        # 收集指标
+        all_raw_indexes = {}
+        all_calc_indexes = {}
+        
+        for sample in samples:
+            test_raw_list = self.session.query(TestRawData).join(
+                TestAssignment, TestRawData.test_assignment_id == TestAssignment.id
+            ).join(
+                DeliveryOrder, TestAssignment.delivery_id == DeliveryOrder.id
+            ).filter(
+                DeliveryOrder.sample_id == sample.id
+            ).all()
+            
+            for test_raw in test_raw_list:
+                test_type = self.session.query(TestTypeDict).join(
+                    TestAssignment, TestTypeDict.id == TestAssignment.test_type_id
+                ).filter(
+                    TestAssignment.id == test_raw.test_assignment_id
+                ).first()
+                
+                # 原始指标
+                raw_data = test_raw.raw_data
+                for key, value in raw_data.items():
+                    if isinstance(value, (int, float)) and not np.isnan(value):
+                        index_key = f"{test_type.test_name}-{test_type.test_subtype}-{key}"
+                        if index_key not in all_raw_indexes:
+                            all_raw_indexes[index_key] = []
+                        all_raw_indexes[index_key].append(value)
+                
+                # 计算指标
+                calc_data = self.session.query(TestCalcData).filter(TestCalcData.test_raw_id == test_raw.id).first()
+                if calc_data:
+                    calc_indexes = calc_data.calc_indexes
+                    for key, value in calc_indexes.items():
+                        if isinstance(value, (int, float)) and not np.isnan(value):
+                            index_key = f"计算指标-{key}"
+                            if index_key not in all_calc_indexes:
+                                all_calc_indexes[index_key] = []
+                            all_calc_indexes[index_key].append(value)
+        
+        # 统计计算
+        stats_result = {}
+        for index_key, values in all_raw_indexes.items():
+            arr = np.array(values)
+            stats_result[index_key] = {
+                '样本数': len(arr),
+                '均值': round(np.mean(arr), 3),
+                '标准差': round(np.std(arr, ddof=1), 3),
+                '最大值': round(np.max(arr), 3),
+                '最小值': round(np.min(arr), 3),
+                '变异系数': round(np.std(arr, ddof=1)/np.mean(arr), 3) if np.mean(arr) != 0 else 0
+            }
+        
+        for index_key, values in all_calc_indexes.items():
+            arr = np.array(values)
+            stats_result[index_key] = {
+                '样本数': len(arr),
+                '均值': round(np.mean(arr), 3),
+                '标准差': round(np.std(arr, ddof=1), 3),
+                '最大值': round(np.max(arr), 3),
+                '最小值': round(np.min(arr), 3),
+                '变异系数': round(np.std(arr, ddof=1)/np.mean(arr), 3) if np.mean(arr) != 0 else 0
+            }
+        
+        # 生成分析报告
+        analysis_report = {
+            '岩性': lithology,
+            '统计时间': date.today().strftime('%Y-%m-%d'),
+            '样本总数': len(samples),
+            '统计指标': stats_result,
+            '工程评价': self.generate_engineering_evaluation(lithology, stats_result)
+        }
+        
+        # 保存报告
+        if save_report:
+            df_stats = pd.DataFrame.from_dict(stats_result, orient='index')
+            excel_path = os.path.join(self.save_dir, f"{lithology}_试验指标统计报告_{date.today()}.xlsx")
+            with pd.ExcelWriter(excel_path, engine='openpyxl') as writer:
+                df_stats.to_excel(writer, sheet_name='指标统计', index_label='指标名称')
+                df_evaluation = pd.DataFrame([analysis_report['工程评价']], columns=['工程评价'])
+                df_evaluation.to_excel(writer, sheet_name='工程评价', index=False)
+            print(f"统计报告已保存：{excel_path}（数据来源：{DB_PATH}）")
+        
+        return analysis_report
+    
+    def generate_engineering_evaluation(self, lithology, stats_result):
+        """生成工程评价"""
+        evaluation = []
+        if lithology == '黏土':
+            ip_mean = stats_result.get('计算指标-塑性指数', {}).get('均值', 0)
+            a1_2_mean = stats_result.get('计算指标-压缩系数a1-2(MPa^-1)', {}).get('均值', 0)
+            c_mean = stats_result.get('计算指标-黏聚力c(kPa)', {}).get('均值', 0)
+            phi_mean = stats_result.get('计算指标-内摩擦角φ(°)', {}).get('均值', 0)
+            
+            evaluation.append(f"该黏土塑性指数均值{ip_mean}，判定为{'高液限黏土' if ip_mean >= 17 else '黏土'}")
+            if a1_2_mean < 0.1:
+                evaluation.append(f"压缩系数均值{a1_2_mean}MPa^-1，属低压缩性土")
+            elif a1_2_mean < 0.5:
+                evaluation.append(f"压缩系数均值{a1_2_mean}MPa^-1，属中压缩性土")
+            else:
+                evaluation.append(f"压缩系数均值{a1_2_mean}MPa^-1，属高压缩性土")
+            evaluation.append(f"黏聚力均值{c_mean}kPa，内摩擦角均值{phi_mean}°，力学强度{'较高' if c_mean >= 50 else '中等'}")
+        
+        elif lithology == '砾砂':
+            cu_mean = stats_result.get('计算指标-不均匀系数Cu', {}).get('均值', 0)
+            cc_mean = stats_result.get('计算指标-曲率系数Cc', {}).get('均值', 0)
+            gradation = stats_result.get('计算指标-级配判定', {}).get('均值', '不良级配')
+            
+            evaluation.append(f"不均匀系数均值{cu_mean}，曲率系数均值{cc_mean}，级配{gradation}")
+            if gradation == '良好级配':
+                evaluation.append("该砾砂级配良好，可作为路基/地基持力层")
+            else:
+                evaluation.append("该砾砂级配不良，建议掺入细料改良后使用")
+        
+        return '\n'.join(evaluation)
+
+# 调用示例
+analyzer = TestDataAnalyzer(session)
+analyzer.analyze_by_lithology('黏土')
+analyzer.analyze_by_lithology('砾砂')
+二、关键适配说明
+数据库路径统一：所有代码中数据库连接均指向 D:\1\Geotech\data\geot.db，无需额外配置；
+数据读写一致性：所有取样、送样、试验数据、计算指标、可视化路径均写入该数据库，读取也仅从该库获取；
+兼容性保留：保留原有的全指标（物理、界限含水量、力学、易溶盐、颗粒分析、湿陷性等）、计算逻辑和可视化功能；
+首次运行初始化：首次执行时会自动在geot.db中创建所有表，并初始化试验项目字典，无需手动建表。
+三、使用流程
+确保D:\1\Geotech\data\geot.db路径存在（若文件不存在，代码会自动创建）；
+按顺序运行：数据库初始化 → 取样清单生成 → 送样单编制 → 试验室报告导入 → 可视化生成 → 统计分析；
+试验室 Excel 报告需按指定模板编写（见上一版的模板示例）。
+该代码可直接部署使用，所有数据均存储在指定的geot.db中，完全适配现有数据库路径要求。
+剖面线上第2个钻孔的左侧

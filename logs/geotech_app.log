@@ -1,0 +1,374 @@
+2025-11-18 14:08:13,883 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 14:08:13,883 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\src\../data/geot.db
+2025-11-18 14:08:28,525 - geotech_app - ERROR - 加载项目详情失败: no such table: projects
+2025-11-18 14:08:29,460 - geotech_app - ERROR - 加载项目详情失败: no such table: projects
+2025-11-18 14:08:30,212 - geotech_app - ERROR - 加载项目详情失败: no such table: projects
+2025-11-18 14:08:32,477 - geotech_app - ERROR - 加载项目详情失败: no such table: projects
+2025-11-18 14:08:32,916 - geotech_app - ERROR - 加载项目详情失败: no such table: projects
+2025-11-18 14:08:48,160 - geotech_app - ERROR - 加载钻孔数据失败: no such table: drilling_data
+2025-11-18 14:08:57,365 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 34, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-18 14:09:11,437 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:05:08,058 - geotech_app - WARNING - 数据库文件不存在: D:\1\Geotech\src\../data/geotech.db
+2025-11-18 15:05:08,058 - geotech_app - INFO - 数据库文件不存在，将创建新的数据库
+2025-11-18 15:05:08,167 - geotech_app - INFO - 数据库结构创建成功
+2025-11-18 15:05:08,167 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:05:12,734 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:05:12,734 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:05:12,753 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 15:05:12,788 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 15:05:12,789 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:05:21,521 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 15:05:26,977 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-18 15:05:32,777 - geotech_app - ERROR - 错误: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+2025-11-18 15:05:55,322 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:05:55,323 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:06:31,544 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\src\../data/geotech.db
+2025-11-18 15:06:31,545 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:06:34,190 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:06:34,190 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:06:34,224 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 15:06:34,275 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 15:06:34,276 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:06:37,650 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 15:06:46,569 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-18 15:06:52,442 - geotech_app - ERROR - 错误: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+2025-11-18 15:06:57,409 - geotech_app - ERROR - 错误: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+2025-11-18 15:07:01,417 - geotech_app - ERROR - 错误: SimpleMainWindow.export_data() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.export_data() takes 1 positional argument but 2 were given
+2025-11-18 15:07:07,251 - geotech_app - ERROR - 错误: SimpleMainWindow.backup_database() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.backup_database() takes 1 positional argument but 2 were given
+2025-11-18 15:07:11,477 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:07:11,478 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:07:32,571 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\src\../data/geotech.db
+2025-11-18 15:07:32,573 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:07:35,714 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:07:35,714 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:07:35,751 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 15:07:35,784 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 15:07:35,784 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:07:38,954 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 15:07:42,825 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-18 15:07:46,777 - geotech_app - ERROR - 错误: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+2025-11-18 15:07:50,544 - geotech_app - ERROR - 错误: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.import_data() takes 1 positional argument but 2 were given
+2025-11-18 15:07:53,369 - geotech_app - ERROR - 错误: SimpleMainWindow.export_data() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.export_data() takes 1 positional argument but 2 were given
+2025-11-18 15:07:57,802 - geotech_app - ERROR - 错误: SimpleMainWindow.backup_database() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.backup_database() takes 1 positional argument but 2 were given
+2025-11-18 15:08:01,528 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 15:08:09,832 - geotech_app - ERROR - 错误: SimpleMainWindow.generate_report() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.generate_report() takes 1 positional argument but 2 were given
+2025-11-18 15:08:13,550 - geotech_app - ERROR - 错误: SimpleMainWindow.save_settings() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.save_settings() takes 1 positional argument but 2 were given
+2025-11-18 15:11:21,935 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\src\../data/geotech.db
+2025-11-18 15:11:21,936 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:11:26,972 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:11:26,972 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:11:27,001 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 15:11:27,040 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 15:11:27,041 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:11:33,458 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:11:33,459 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:17:47,094 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 15:17:47,095 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:19:16,706 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:17,946 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:18,882 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:19,897 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:20,632 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:22,130 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:24,070 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:19:25,171 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:19:32,300 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:19:32,301 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:20:47,544 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 15:20:47,546 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:20:56,723 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:21:34,289 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:21:42,957 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:21:57,226 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:22:05,825 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:22:32,769 - geotech_app - ERROR - 用户验证失败: no such table: users
+2025-11-18 15:22:33,723 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:22:37,533 - geotech_app - ERROR - 记录操作日志失败: no such table: user_operation_logs
+2025-11-18 15:22:37,534 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:39:25,412 - geotech_app - WARNING - 数据库文件不存在: D:\1\Geotech\data\geot.db
+2025-11-18 15:39:25,413 - geotech_app - INFO - 数据库文件不存在，将创建新的数据库
+2025-11-18 15:39:25,562 - geotech_app - INFO - 数据库结构创建成功
+2025-11-18 15:39:25,562 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:39:25,563 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 15:39:28,664 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:39:28,665 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:39:28,699 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 15:39:28,899 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 15:39:28,912 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:39:48,090 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 15:40:14,961 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-18 15:40:26,999 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:40:27,000 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 15:55:57,127 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 15:55:57,128 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:55:57,129 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 15:55:59,906 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:55:59,906 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:56:45,037 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 15:56:45,038 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:56:45,039 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 15:56:47,590 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:56:47,590 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 15:57:32,786 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 15:57:32,787 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 15:57:32,789 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 15:57:58,068 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 15:57:58,069 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 16:11:40,523 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 16:11:40,524 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:11:40,525 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 16:11:43,125 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 16:11:43,125 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 16:13:21,256 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 16:13:21,257 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:13:21,258 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 16:13:24,961 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 16:13:24,962 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 16:13:50,868 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 16:13:50,869 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:13:50,869 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 16:13:53,101 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 16:13:53,101 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 16:13:53,138 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 16:13:53,212 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 16:13:53,212 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:14:08,311 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-18 16:14:08,991 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-18 16:14:09,855 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-18 16:14:42,606 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:15:05,729 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:15:09,982 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:15:09,982 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 16:38:10,504 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 16:38:10,506 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:38:10,506 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 16:40:44,891 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 16:40:44,892 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 16:40:44,915 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 16:40:44,964 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 16:40:44,965 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:40:59,840 - geotech_app - ERROR - 错误: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "D:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.create_new_project() takes 1 positional argument but 2 were given
+2025-11-18 16:41:16,844 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:41:44,314 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 16:41:44,315 - geotech_app - INFO - 数据库连接已关闭
+2025-11-18 18:00:30,641 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-18 18:00:30,643 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 18:00:30,643 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-18 18:00:33,207 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-18 18:00:33,208 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-18 18:00:33,245 - geotech_app - INFO - 成功加载 3 个项目
+2025-11-18 18:00:33,318 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-18 18:00:33,319 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 18:01:18,314 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 18:01:47,149 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 1 - probably unsupported type.
+2025-11-18 18:01:47,150 - geotech_app - INFO - 数据库连接已关闭
+2025-11-20 13:00:44,635 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:00:44,637 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:00:44,637 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:00:46,633 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:00:46,633 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:00:46,793 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:00:46,818 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:00:46,818 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:00:51,502 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:00:52,199 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:00:52,734 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:00:53,167 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:00:53,790 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:00:54,343 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:01:01,081 - geotech_app - ERROR - 打开勘探点管理对话框失败: name 'QGridLayout' is not defined
+2025-11-20 13:01:03,676 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:01:09,700 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:01:21,798 - geotech_app - ERROR - 错误: SimpleMainWindow.show_visualization() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "d:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.show_visualization() takes 1 positional argument but 2 were given
+2025-11-20 13:01:52,200 - geotech_app - ERROR - 打开勘探点管理对话框失败: name 'QGridLayout' is not defined
+2025-11-20 13:01:53,516 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:02:19,710 - geotech_app - ERROR - 错误: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "d:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.open_project() takes 1 positional argument but 2 were given
+2025-11-20 13:02:21,855 - geotech_app - ERROR - 错误: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "d:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.save_project() takes 1 positional argument but 2 were given
+2025-11-20 13:02:23,919 - geotech_app - ERROR - 错误: SimpleMainWindow.upload_attachment() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "d:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.upload_attachment() takes 1 positional argument but 2 were given
+2025-11-20 13:02:26,223 - geotech_app - ERROR - 错误: SimpleMainWindow.view_attachments() takes 1 positional argument but 2 were given
+Traceback (most recent call last):
+  File "d:\1\Geotech\src\main.py", line 91, in wrapper
+    return func(*args, **kwargs)
+TypeError: SimpleMainWindow.view_attachments() takes 1 positional argument but 2 were given
+2025-11-20 13:02:39,588 - geotech_app - ERROR - 记录操作日志失败: Error binding parameter 2: type 'dict' is not supported
+2025-11-20 13:02:39,589 - geotech_app - INFO - 数据库连接已关闭
+2025-11-20 13:23:43,285 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:23:43,288 - utils.security_manager - INFO - 审计日志记录: 用户=CONNECT_DB, 操作=admin, 资源=连接到数据库: D:\1\Geotech\data\geot.db, 成功=True
+2025-11-20 13:23:43,288 - geotech_app - INFO - 记录操作日志: CONNECT_DB - 连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:23:43,289 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:23:45,358 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:23:45,359 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:23:45,388 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:23:45,430 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:23:45,433 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_STARTUP, 操作=admin, 资源=系统启动成功, 成功=True
+2025-11-20 13:23:45,433 - geotech_app - INFO - 记录操作日志: SYSTEM_STARTUP - 系统启动成功
+2025-11-20 13:24:10,909 - geotech_app - ERROR - 打开勘探点管理对话框失败: name 'QGridLayout' is not defined
+2025-11-20 13:24:12,497 - utils.security_manager - INFO - 审计日志记录: 用户=MANAGE_DRILLING_POINTS, 操作=admin, 资源=MANAGE_DRILLING_POINTS操作, 成功=True
+2025-11-20 13:24:12,498 - geotech_app - INFO - 记录操作日志: MANAGE_DRILLING_POINTS - None
+2025-11-20 13:24:49,289 - geotech_app - ERROR - 保存项目失败: no such column: code
+2025-11-20 13:25:02,769 - geotech_app - ERROR - 保存项目失败: no such column: code
+2025-11-20 13:25:25,024 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_SHUTDOWN, 操作=admin, 资源=用户确认退出系统, 成功=True
+2025-11-20 13:25:25,025 - geotech_app - INFO - 记录操作日志: SYSTEM_SHUTDOWN - 用户确认退出系统
+2025-11-20 13:25:25,025 - geotech_app - INFO - 数据库连接已关闭
+2025-11-20 13:40:44,076 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:40:44,079 - utils.security_manager - INFO - 审计日志记录: 用户=CONNECT_DB, 操作=admin, 资源=连接到数据库: D:\1\Geotech\data\geot.db, 成功=True
+2025-11-20 13:40:44,079 - geotech_app - INFO - 记录操作日志: CONNECT_DB - 连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:40:44,080 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:40:45,615 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:40:45,616 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:40:45,641 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:40:45,668 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:40:45,671 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_STARTUP, 操作=admin, 资源=系统启动成功, 成功=True
+2025-11-20 13:40:45,672 - geotech_app - INFO - 记录操作日志: SYSTEM_STARTUP - 系统启动成功
+2025-11-20 13:40:54,932 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_SHUTDOWN, 操作=admin, 资源=用户确认退出系统, 成功=True
+2025-11-20 13:40:54,932 - geotech_app - INFO - 记录操作日志: SYSTEM_SHUTDOWN - 用户确认退出系统
+2025-11-20 13:40:54,932 - geotech_app - INFO - 数据库连接已关闭
+2025-11-20 13:46:58,332 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:46:58,337 - utils.security_manager - INFO - 审计日志记录: 用户=CONNECT_DB, 操作=admin, 资源=连接到数据库: D:\1\Geotech\data\geot.db, 成功=True
+2025-11-20 13:46:58,337 - geotech_app - INFO - 记录操作日志: CONNECT_DB - 连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:46:58,338 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:47:00,239 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:47:00,239 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:47:00,265 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:47:00,301 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:47:00,305 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_STARTUP, 操作=admin, 资源=系统启动成功, 成功=True
+2025-11-20 13:47:00,305 - geotech_app - INFO - 记录操作日志: SYSTEM_STARTUP - 系统启动成功
+2025-11-20 13:47:05,836 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:06,485 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:07,851 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:08,571 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:10,123 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:10,515 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:47:10,907 - geotech_app - ERROR - 加载项目详情失败: no such column: code
+2025-11-20 13:48:49,446 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:48:49,450 - utils.security_manager - INFO - 审计日志记录: 用户=CONNECT_DB, 操作=admin, 资源=连接到数据库: D:\1\Geotech\data\geot.db, 成功=True
+2025-11-20 13:48:49,450 - geotech_app - INFO - 记录操作日志: CONNECT_DB - 连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:48:49,451 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:48:51,121 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:48:51,121 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:48:51,145 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:48:51,173 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:48:51,177 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_STARTUP, 操作=admin, 资源=系统启动成功, 成功=True
+2025-11-20 13:48:51,177 - geotech_app - INFO - 记录操作日志: SYSTEM_STARTUP - 系统启动成功
+2025-11-20 13:51:31,837 - utils.security_manager - INFO - 审计日志记录: 用户=MANAGE_DRILLING_POINTS, 操作=admin, 资源=打开勘探点管理对话框, 成功=True
+2025-11-20 13:51:31,838 - geotech_app - INFO - 记录操作日志: MANAGE_DRILLING_POINTS - 打开勘探点管理对话框
+2025-11-20 13:51:37,763 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_SHUTDOWN, 操作=admin, 资源=用户确认退出系统, 成功=True
+2025-11-20 13:51:37,764 - geotech_app - INFO - 记录操作日志: SYSTEM_SHUTDOWN - 用户确认退出系统
+2025-11-20 13:51:37,764 - geotech_app - INFO - 数据库连接已关闭
+2025-11-20 13:57:29,107 - geotech_app - INFO - 成功连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:57:29,111 - utils.security_manager - INFO - 审计日志记录: 用户=CONNECT_DB, 操作=admin, 资源=连接到数据库: D:\1\Geotech\data\geot.db, 成功=True
+2025-11-20 13:57:29,111 - geotech_app - INFO - 记录操作日志: CONNECT_DB - 连接到数据库: D:\1\Geotech\data\geot.db
+2025-11-20 13:57:29,112 - geotech_app - INFO - 用户表存在: True, 用户数量: 1
+2025-11-20 13:57:30,891 - utils.security_manager - INFO - 审计日志记录: 用户=login, 操作=admin, 资源=用户登录成功, 成功=True
+2025-11-20 13:57:30,891 - geotech_app - INFO - 用户 admin 登录成功
+2025-11-20 13:57:30,920 - geotech_app - INFO - 成功加载 9 个项目
+2025-11-20 13:57:30,948 - geotech_app - INFO - UI初始化完成 - 包含选项卡和详细功能区域
+2025-11-20 13:57:30,951 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_STARTUP, 操作=admin, 资源=系统启动成功, 成功=True
+2025-11-20 13:57:30,951 - geotech_app - INFO - 记录操作日志: SYSTEM_STARTUP - 系统启动成功
+2025-11-20 13:57:42,864 - utils.security_manager - INFO - 审计日志记录: 用户=SYSTEM_SHUTDOWN, 操作=admin, 资源=用户确认退出系统, 成功=True
+2025-11-20 13:57:42,865 - geotech_app - INFO - 记录操作日志: SYSTEM_SHUTDOWN - 用户确认退出系统
+2025-11-20 13:57:42,865 - geotech_app - INFO - 数据库连接已关闭

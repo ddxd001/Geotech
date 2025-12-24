@@ -1,0 +1,170 @@
+{
+  "app": {
+    "name": "岩土工程勘察数据管理系统",
+    "version": "1.0.0",
+    "author": "Geotech Team",
+    "description": "用于岩土工程勘察数据的采集、管理、分析和可视化",
+    "auto_save": true,
+    "auto_save_interval": 300
+  },
+  "database": {
+    "type": "sqlite",
+    "path": "D:/1/Geotech/data/geot.db",
+    "connection_timeout": 30,
+    "max_connections": 10
+  },
+  "ui": {
+    "language": "zh_CN",
+    "theme": "light",
+    "font": "微软雅黑",
+    "font_size": 10,
+    "recent_files_max": 10,
+    "window_position": [
+      100,
+      100
+    ],
+    "window_size": [
+      1200,
+      800
+    ],
+    "toolbar_style": "icons_and_text"
+  },
+  "graphics": {
+    "plan": {
+      "default_scale": 1000,
+      "show_grid": true,
+      "grid_spacing": 10,
+      "show_labels": true,
+      "background_color": "#f0f0f0",
+      "drill_symbol_size": 8,
+      "boundary_color": "#000000",
+      "boundary_width": 1
+    },
+    "profile": {
+      "vertical_scale": 200,
+      "horizontal_scale": 500,
+      "show_grid": true,
+      "show_borehole_info": true,
+      "layer_legend_position": "right",
+      "depth_unit": "米",
+      "distance_unit": "米"
+    },
+    "columnar": {
+      "width": 200,
+      "show_sampling": true,
+      "show_test_data": true,
+      "show_soil_properties": true,
+      "depth_unit": "米"
+    }
+  },
+  "export": {
+    "excel": {
+      "template_path": "resources/templates/excel_templates/",
+      "default_format": "xlsx"
+    },
+    "cad": {
+      "version": "R2018",
+      "template_path": "resources/templates/cad_templates/",
+      "export_formats": [
+        "dxf",
+        "dwg"
+      ]
+    },
+    "image": {
+      "default_format": "png",
+      "quality": 95,
+      "dpi": 300
+    }
+  },
+  "analysis": {
+    "liquefaction": {
+      "default_ground_water_level": 2.0,
+      "earthquake_intensity": "VII"
+    },
+    "collapsibility": {
+      "test_pressure": 200
+    },
+    "bearing_capacity": {
+      "method": "terzaghi"
+    }
+  },
+  "units": {
+    "length": "米",
+    "weight": "千牛",
+    "pressure": "千帕",
+    "cohesion": "千帕",
+    "friction_angle": "度"
+  },
+  "soil_types": [
+    {
+      "code": "Q4al",
+      "name": "第四系全新统冲积层",
+      "description": "近代河流冲积形成"
+    },
+    {
+      "code": "Q3al",
+      "name": "第四系上更新统冲积层",
+      "description": "更新世晚期冲积形成"
+    },
+    {
+      "code": "Q4ml",
+      "name": "第四系全新统人工堆积层",
+      "description": "人类活动堆积形成"
+    },
+    {
+      "code": "Q4pd",
+      "name": "第四系全新统坡积层",
+      "description": "山坡堆积形成"
+    }
+  ],
+  "layer_colors": [
+    {
+      "name": "填土",
+      "color": "#FFFF00"
+    },
+    {
+      "name": "粉质黏土",
+      "color": "#8B4513"
+    },
+    {
+      "name": "黏土",
+      "color": "#A0522D"
+    },
+    {
+      "name": "粉土",
+      "color": "#D2691E"
+    },
+    {
+      "name": "粉砂",
+      "color": "#FFD700"
+    },
+    {
+      "name": "细砂",
+      "color": "#FFA500"
+    },
+    {
+      "name": "中砂",
+      "color": "#FF8C00"
+    },
+    {
+      "name": "粗砂",
+      "color": "#FF4500"
+    },
+    {
+      "name": "砾砂",
+      "color": "#808000"
+    },
+    {
+      "name": "圆砾",
+      "color": "#696969"
+    },
+    {
+      "name": "卵石",
+      "color": "#A9A9A9"
+    },
+    {
+      "name": "基岩",
+      "color": "#708090"
+    }
+  ]
+}
